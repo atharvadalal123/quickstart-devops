@@ -1,0 +1,16 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# Never commit terraform.tfvars to git — it contains secrets.
+
+aws_region            = "us-east-1"
+project_name          = "quickstart"
+gateway_instance_type = "t2.micro"
+worker_instance_type  = "t2.micro"
+
+# Paste the contents of your ~/.ssh/id_rsa.pub here
+ssh_public_key = "ssh-rsa AAAA...your key here..."
+
+# Your current public IP + /32 (find it at https://checkip.amazonaws.com)
+operator_cidr = "YOUR.IP.ADDRESS.HERE/32"
+
+# Your git repo URL (after you push this project)
+repo_url = "https://github.com/YOUR_USERNAME/quickstart-devops.git"

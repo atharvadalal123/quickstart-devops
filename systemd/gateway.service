@@ -1,0 +1,15 @@
+[Unit]
+Description=Quickstart API Gateway (FastAPI)
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/quickstart-devops/gateway
+ExecStart=/opt/quickstart-devops/gateway/.venv/bin/uvicorn gateway:app --host 0.0.0.0 --port 80
+Restart=always
+RestartSec=5
+# Set WORKER_C_ADDR to Worker C's private IP at deploy time
+Environment=WORKER_C_ADDR=10.0.2.X:50053
+
+[Install]
+WantedBy=multi-user.target

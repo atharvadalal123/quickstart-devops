@@ -1,0 +1,14 @@
+[Unit]
+Description=Quickstart Worker A (Python model host)
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/quickstart-devops/workers/worker-a
+ExecStart=/opt/quickstart-devops/workers/worker-a/.venv/bin/python worker_a.py
+Restart=always
+RestartSec=5
+Environment=RPC_PORT=50051
+
+[Install]
+WantedBy=multi-user.target

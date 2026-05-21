@@ -1,0 +1,16 @@
+[Unit]
+Description=Quickstart Worker B (TypeScript middleware)
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/quickstart-devops/workers/worker-b
+ExecStart=/usr/bin/node dist/worker_b.js
+Restart=always
+RestartSec=5
+# Set WORKER_A_ADDR to Worker A's private IP at deploy time
+Environment=RPC_PORT=50052
+Environment=WORKER_A_ADDR=10.0.2.X:50051
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+grpcio==1.64.1
+grpcio-tools==1.64.1
+protobuf==5.27.1
+# Uncomment when you have the actual model:
+# torch==2.3.1
+# transformers==4.41.2
+# accelerate==0.30.0

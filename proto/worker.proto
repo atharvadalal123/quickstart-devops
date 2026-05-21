@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package worker;
+
+service Worker {
+  rpc Run (RunRequest) returns (RunResponse);
+  rpc Health (HealthRequest) returns (HealthResponse);
+}
+
+message RunRequest {
+  string prompt = 1;
+  int32 max_tokens = 2;
+  float temperature = 3;
+}
+
+message RunResponse {
+  string text = 1;
+  int32 tokens_used = 2;
+  string model = 3;
+}
+
+message HealthRequest {}
+message HealthResponse {
+  string status = 1;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "worker-c",
+  "version": "1.0.0",
+  "main": "dist/worker_c.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/worker_c.js",
+    "dev": "ts-node worker_c.ts"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.9",
+    "@grpc/proto-loader": "^0.7.13"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "ts-node": "^10.9.2",
+    "@types/node": "^20.14.2"
+  }
+}
