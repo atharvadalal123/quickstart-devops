@@ -5,7 +5,7 @@
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "gateway" {
   name        = "${var.project_name}-gateway-sg"
-  description = "API gateway — public HTTP + restricted SSH"
+  description = "API gateway-public HTTP + restricted SSH"
   vpc_id      = aws_vpc.main.id
 
   ingress {
@@ -51,11 +51,11 @@ resource "aws_security_group" "gateway" {
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "workers" {
   name        = "${var.project_name}-workers-sg"
-  description = "Worker VMs — gRPC from private subnet only, no public internet"
+  description = "Worker VMs-gRPC from private subnet only, no public internet"
   vpc_id      = aws_vpc.main.id
 
   ingress {
-    description = "gRPC Worker A port — from VPC internal only"
+    description = "gRPC Worker A port from VPC internal only"
     from_port   = 50051
     to_port     = 50051
     protocol    = "tcp"
@@ -63,7 +63,7 @@ resource "aws_security_group" "workers" {
   }
 
   ingress {
-    description = "gRPC Worker B port — from VPC internal only"
+    description = "gRPC Worker B port from VPC internal only"
     from_port   = 50052
     to_port     = 50052
     protocol    = "tcp"
@@ -71,7 +71,7 @@ resource "aws_security_group" "workers" {
   }
 
   ingress {
-    description = "gRPC Worker C port — from VPC internal only"
+    description = "gRPC Worker C port from VPC internal only"
     from_port   = 50053
     to_port     = 50053
     protocol    = "tcp"
