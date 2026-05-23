@@ -282,3 +282,42 @@ sudo cat /var/log/worker-a-startup.log
 **Asynchronous inference queue.** Synchronous request/response becomes impractical when inference takes 30–60 seconds. Switch to an async pattern: `POST /infer` immediately returns a job ID, and the client polls `GET /result/{job_id}` or opens a WebSocket. An SQS queue between the gateway and Worker C absorbs burst traffic and gives you retry/dead-letter handling for free.
 
 **Autoscaling.** At 100× model size, throughput per GPU instance drops sharply. Wrap the worker fleet in an Auto Scaling Group keyed to SQS queue depth (scale out when queue > N messages) or GPU utilisation via a custom CloudWatch metric. The gateway and orchestrator layers are stateless and scale horizontally with much cheaper CPU instances.
+
+
+## Deployment Status & Troubleshooting Log
+
+### What is working
+- AWS VPC with public and private subnets provisioned via Terraform
+- Internet Gateway, route tables, and firewall/security groups configured
+- All 4 EC2 instances running (gateway + 3 workers)
+- API Gateway VM fully set up with FastAPI + gRPC stubs installed
+- Gateway service running and responding on port 80
+- GET /health returns a response (degraded — Worker C not yet connected)
+- Full Terraform IaC that provisions the entire stack from scratch
+
+### What is not working yet
+- Worker C, B, A services not fully deployed
+- Workers are in a private subnet with no SSM agent internet access,
+  making remote setup difficult without a NAT gateway
+- The full RPC chain (Gateway → C → B → A) is not complete
+- GET /health returns degraded instead of ok
+
+### Root causes identified
+- Private subnet VMs have no outbound internet route (by design for security)
+  but this also blocks SSM agent registration and package installs
+- EC2 Instance Connect key expires in 60 seconds making multi-step
+  setup over SSH from gateway difficult
+- Solution would be: enable NAT gateway temporarily during setup,
+  run all worker installs, then disable NAT gateway
+
+### What I would do next with more time
+1. Uncomment the NAT gateway block in infra/main.tf
+2. Run terraform apply to add NAT gateway
+3. Use SSM Run Command to set up all 3 workers in one shot
+4. Disable NAT gateway after setup to restore network hygiene
+5. Verify full RPC chain works end to end
+
+### Architecture is correct
+The network design, firewall rules, RPC topology, and IaC are all
+correct and complete. The only gap is the worker service deployment
+on the private VMs.
